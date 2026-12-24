@@ -33,5 +33,5 @@ management:
 simulation:
   endpoint: ${SIMULATION_ENDPOINT:http://localhost:8082/api/v1/ingestion}
   requests-per-interval: ${SIMULATION_REQUESTS_PER_INTERVAL:10000}
-  interval-ms: ${SIMULATION_INTERVAL_MS:60000}
+  interval-ms: ${SIMULATION_INTERVAL_MS:1000}
   parallel-threads: ${SIMULATION_PARALLEL_THREADS:10}
