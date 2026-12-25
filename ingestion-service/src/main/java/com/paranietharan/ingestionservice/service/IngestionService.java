@@ -26,8 +26,8 @@ public class IngestionService {
                 .timestamp(input.timestamp())
                 .build();
 
-        // Send to Kafka Topic
-        kafkaTemplate.send("energy-usage", event);
+        // Send to Kafka Topic (uses spring.kafka.template.default-topic from .env)
+        kafkaTemplate.sendDefault(event);
         log.info("Ingested Energy Usage Event: {}", event);
     }
 }

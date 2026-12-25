@@ -37,6 +37,10 @@ logs/
 !.env.example
 docker-compose.override.yml
 docker-compose.override.yaml
+influxdb_data/
+postgres_data/
+kafka_data/
+docker/kafka_data/
 
 ### IntelliJ IDEA ###
 .idea/

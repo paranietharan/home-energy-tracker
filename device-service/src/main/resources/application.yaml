@@ -1,5 +1,5 @@
 server:
-  port: 8081
+  port: ${DEVICE_SERVICE_PORT:8081}
 
 spring:
   application:
