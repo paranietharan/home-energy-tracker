@@ -1,3 +1,31 @@
+server:
+  port: ${USAGE_SERVICE_PORT:8083}
+
 spring:
   application:
     name: usage-service
+  config:
+    import:
+      - optional:file:../.env[.properties]
+      - optional:file:.env[.properties]
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9094}
+    consumer:
+      group-id: ${KAFKA_USAGE_GROUP_ID:usage-service}
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JacksonJsonDeserializer
+      properties:
+        spring.json.type.mapping: energyUsageEvent:com.paranietharan.kafka.event.EnergyUsageEvent
+        spring.json.trusted.packages: com.paranietharan.kafka.event
+    template:
+      default-topic: ${KAFKA_ENERGY_ALERTS_TOPIC:energy-alerts}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JacksonJsonSerializer
+
+# InfluxDB Configuration
+influx:
+  url: ${INFLUX_URL:http://localhost:8072}
+  token: ${INFLUX_TOKEN}
+  org: ${INFLUX_ORG:paranietharan}
+  bucket: ${INFLUX_BUCKET:usage-bucket}

@@ -4,6 +4,7 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import lombok.ToString;
 
 @Data
 @Builder
@@ -17,5 +18,6 @@ public class UserDto {
     private String address;
     private boolean alerting;
     private double energyAlertingThreshold;
+    @ToString.Exclude
     private String password;
 }
