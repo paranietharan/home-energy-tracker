@@ -101,8 +101,10 @@ services:
       DOCKER_INFLUXDB_INIT_ADMIN_TOKEN: ${INFLUX_TOKEN:?INFLUX_TOKEN must be set in .env}
     volumes:
       - influxdb_data:/var/lib/influxdb2
+      - influxdb_config:/etc/influxdb2
 
 volumes:
   postgres_data:
   kafka_data:
   influxdb_data:
+  influxdb_config:
